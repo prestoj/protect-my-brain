@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Xcode — user-specific state & build output
+xcuserdata/
+*.xcuserstate
+build/
+DerivedData/
+*.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+
+# Swift Package Manager
+.swiftpm/
+.build/

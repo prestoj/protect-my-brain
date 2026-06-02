@@ -1,0 +1,285 @@
+/* =========================================================================
+   Protect My Brain — recommendation & algorithmic-surface remover
+   -------------------------------------------------------------------------
+   Strategy: hide algorithmic surfaces with CSS (robust, no flicker since
+   this is injected at document_start). Anything CSS can't do lives in
+   content.js.
+
+   GATING: every rule is wrapped in html:not([data-pmb-off~="<feature>"]) so
+   it is active BY DEFAULT and is switched off only when content.js stamps
+   that feature's token onto <html> (because you turned it off in settings).
+   A few feed rules also require html[data-pmb-ctx~="home"] so they apply
+   only on the home page — that's what keeps subreddits, profiles, search,
+   and direct links fully usable.
+
+   ROBUSTNESS: the YouTube and Reddit blocks use stable, semantic selectors.
+   The X/Twitter, Instagram, and Facebook blocks rely on the few stable hooks
+   those sites leave (data-testid / aria-label / href) because their class
+   names are obfuscated and churn — expect to maintain them.
+
+   Each block is labeled. To permanently drop a rule, delete it; to toggle one
+   at runtime, use the settings (which flips the data-pmb-off token for you).
+   ========================================================================= */
+
+
+/* =========================================================================
+   YOUTUBE
+   ========================================================================= */
+
+/* 1. HOME FEED — the entire home page is recommendations. Hide the grid and
+   the filter chips, leaving home blank. */
+html:not([data-pmb-off~="ytHome"]) ytd-browse[page-subtype="home"] #contents.ytd-rich-grid-renderer,
+html:not([data-pmb-off~="ytHome"]) ytd-browse[page-subtype="home"] ytd-rich-section-renderer,
+html:not([data-pmb-off~="ytHome"]) ytd-browse[page-subtype="home"] #header.ytd-rich-grid-renderer,
+html:not([data-pmb-off~="ytHome"]) ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer {
+  display: none !important;
+}
+
+/* 2. WATCH PAGE — "Up next" / related sidebar. Hide ONLY the related results,
+   not the whole right column, so playlist panels still work. */
+html:not([data-pmb-off~="ytRelated"]) #related,
+html:not([data-pmb-off~="ytRelated"]) ytd-watch-next-secondary-results-renderer {
+  display: none !important;
+}
+
+/* 3. IN-PLAYER suggestions — end-screen grid, overlay cards, pause overlay,
+   and the autoplay "up next" card. */
+html:not([data-pmb-off~="ytEndcards"]) .ytp-endscreen-content,
+html:not([data-pmb-off~="ytEndcards"]) .ytp-ce-element,
+html:not([data-pmb-off~="ytEndcards"]) .ytp-pause-overlay,
+html:not([data-pmb-off~="ytEndcards"]) .ytp-suggestion-set,
+html:not([data-pmb-off~="ytEndcards"]) .ytp-autonav-endscreen-upnext-container {
+  display: none !important;
+}
+
+/* 4. SHORTS — shelves in any feed, the left-nav / mini-nav entries, and the
+   Shorts tab on channels. (/shorts/<id> URLs are redirected in content.js.) */
+html:not([data-pmb-off~="ytShorts"]) ytd-reel-shelf-renderer,
+html:not([data-pmb-off~="ytShorts"]) ytd-rich-shelf-renderer[is-shorts],
+html:not([data-pmb-off~="ytShorts"]) ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html:not([data-pmb-off~="ytShorts"]) grid-shelf-view-model:has([href^="/shorts"]),
+html:not([data-pmb-off~="ytShorts"]) ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html:not([data-pmb-off~="ytShorts"]) ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html:not([data-pmb-off~="ytShorts"]) ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+html:not([data-pmb-off~="ytShorts"]) yt-tab-shape:has(a[href*="/shorts"]),
+html:not([data-pmb-off~="ytShorts"]) tp-yt-paper-tab:has(a[href*="/shorts"]),
+html:not([data-pmb-off~="ytShorts"]) yt-chip-cloud-chip-renderer:has(a[href*="/shorts"]),
+html:not([data-pmb-off~="ytShorts"]) ytd-video-renderer:has(a[href^="/shorts"]),
+html:not([data-pmb-off~="ytShorts"]) ytd-grid-video-renderer:has(a[href^="/shorts"]),
+html:not([data-pmb-off~="ytShorts"]) ytd-rich-item-renderer:has(a[href^="/shorts"]) {
+  display: none !important;
+}
+
+/* 5. MOBILE WEB (m.youtube.com) — iPhone/iPad Safari is served a separate site
+   built from ytm-* custom elements, so none of the ytd-* rules above match.
+   These mirror them for mobile. The home-feed rules are scoped to the home
+   route via data-pmb-ctx (content.js stamps it) because mobile's <ytm-browse>
+   doesn't carry the page-subtype="home" hook the desktop feed rule relies on —
+   without that scope we'd also blank Subscriptions, channels, and search. */
+
+/* Home feed + filter chips (home route only). */
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="ytHome"]) ytm-rich-grid-renderer,
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="ytHome"]) ytm-rich-section-renderer,
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="ytHome"]) ytm-rich-item-renderer,
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="ytHome"]) ytm-feed-filter-chip-bar-renderer {
+  display: none !important;
+}
+
+/* Watch-page related / "Up next" list. Mobile <ytm-watch> carries no
+   page-subtype hook and has churned its wrapper element, so content.js stamps
+   data-pmb-ctx="watch" on the /watch route and we hide the recommendation
+   cards (and the section that holds them) directly — on a watch page the only
+   video lists ARE the recommendations, so this is safe and survives renames.
+   The legacy secondary-results wrapper is kept as a fallback. */
+html:not([data-pmb-off~="ytRelated"]) ytm-watch-next-secondary-results-renderer,
+html[data-pmb-ctx~="watch"]:not([data-pmb-off~="ytRelated"]) ytm-video-with-context-renderer,
+html[data-pmb-ctx~="watch"]:not([data-pmb-off~="ytRelated"]) ytm-compact-video-renderer,
+html[data-pmb-ctx~="watch"]:not([data-pmb-off~="ytRelated"]) ytm-item-section-renderer:has(ytm-video-with-context-renderer),
+html[data-pmb-ctx~="watch"]:not([data-pmb-off~="ytRelated"]) ytm-item-section-renderer:has(ytm-compact-video-renderer) {
+  display: none !important;
+}
+
+/* Shorts — shelves in any feed, the bottom pivot-bar tab, and Shorts cards in
+   search / channel listings. (Tapping a short or the bare /shorts feed is also
+   redirected in content.js.) */
+html:not([data-pmb-off~="ytShorts"]) ytm-reel-shelf-renderer,
+html:not([data-pmb-off~="ytShorts"]) ytm-shorts-lockup-view-model,
+html:not([data-pmb-off~="ytShorts"]) ytm-rich-section-renderer:has(ytm-reel-shelf-renderer),
+html:not([data-pmb-off~="ytShorts"]) ytm-pivot-bar-item-renderer:has(a[href^="/shorts"]),
+html:not([data-pmb-off~="ytShorts"]) ytm-pivot-bar-item-renderer:has(.pivot-shorts),
+html:not([data-pmb-off~="ytShorts"]) ytm-video-with-context-renderer:has(a[href^="/shorts"]),
+html:not([data-pmb-off~="ytShorts"]) ytm-compact-video-renderer:has(a[href^="/shorts"]) {
+  display: none !important;
+}
+
+
+/* =========================================================================
+   X / TWITTER   (selectors lean on data-testid / aria-label — may need upkeep)
+   The algorithmic "For you" timeline itself is handled in content.js, which
+   forces the "Following" tab. Here we remove the surrounding discovery rails.
+   ========================================================================= */
+
+/* Trends / "What's happening" (the right-hand rail module). */
+html:not([data-pmb-off~="twTrends"]) [aria-label="Timeline: Trending now"],
+html:not([data-pmb-off~="twTrends"]) [data-testid="sidebarColumn"] section:has([aria-label="Timeline: Trending now"]),
+html:not([data-pmb-off~="twTrends"]) [data-testid="sidebarColumn"] div:has(> [aria-label="Timeline: Trending now"]) {
+  display: none !important;
+}
+
+/* "Who to follow" / "You might like" recommendation modules. */
+html:not([data-pmb-off~="twWhoToFollow"]) aside:has(a[href$="/i/connect_people"]),
+html:not([data-pmb-off~="twWhoToFollow"]) [data-testid="sidebarColumn"] aside:has([data-testid="UserCell"]),
+html:not([data-pmb-off~="twWhoToFollow"]) div:has(> aside [data-testid="UserCell"]) {
+  display: none !important;
+}
+
+/* Explore nav entry (discovery is algorithmic; search stays — it's a separate
+   control). Hide the left-nav Explore link only. */
+html:not([data-pmb-off~="twExplore"]) nav[role="navigation"] a[href="/explore"],
+html:not([data-pmb-off~="twExplore"]) [data-testid="AppTabBar_Explore_Link"] {
+  display: none !important;
+}
+
+/* The whole home timeline tab bar ("For you" / "Following"). content.js forces
+   Following selected and Recent-sorted, so the bar is pure clutter. We COLLAPSE
+   it (height:0 + opacity:0) instead of display:none, because the Following tab
+   must stay rendered and clickable — content.js uses it as the trigger for both
+   the timeline selection and the Popular/Recent sort menu. Collapsing leaves no
+   visible bar and no gap. Target the <nav> that holds the tablist (matched via
+   :has so we don't touch the left/bottom nav), scoped to the home route through
+   data-pmb-ctx="xhome" so the identical ScrollSnap-List tablists on profiles
+   (Posts/Replies/Media) and search (Top/Latest) are untouched. CSS, not JS,
+   so it survives X's React re-renders. */
+html[data-pmb-ctx~="xhome"]:not([data-pmb-off~="twFollowing"]) nav[role="navigation"]:has([data-testid="ScrollSnap-List"]) {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+}
+
+
+/* =========================================================================
+   REDDIT   (new reddit / shreddit web components)
+   ========================================================================= */
+
+/* Home recommendation feed — only on the home routes (subreddits keep their
+   feed, since going to r/<something> is an intent you expressed). */
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="rdHome"]) shreddit-feed,
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="rdHome"]) faceplate-batch shreddit-feed {
+  display: none !important;
+}
+
+/* Suggested / trending communities, "Because you've shown interest" carousels,
+   and the trending-searches rail. These appear across feeds and rails. */
+html:not([data-pmb-off~="rdSuggested"]) shreddit-recommended-communities,
+html:not([data-pmb-off~="rdSuggested"]) recommended-communities,
+html:not([data-pmb-off~="rdSuggested"]) community-highlight-carousel,
+html:not([data-pmb-off~="rdSuggested"]) shreddit-trending-carousel,
+html:not([data-pmb-off~="rdSuggested"]) reddit-recap-feed-builder,
+html:not([data-pmb-off~="rdSuggested"]) [data-testid="trending-searches-container"] {
+  display: none !important;
+}
+
+
+/* =========================================================================
+   INSTAGRAM   (obfuscated classes — anchored on href / aria-label. DMs and
+   direct profile visits are deliberately never touched.)
+   ========================================================================= */
+
+/* Home feed — only on the home route, so a profile you navigate to still shows
+   its posts. The feed is the column of <article>s in <main>. */
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="igFeed"]) main[role="main"] article {
+  display: none !important;
+}
+
+/* Explore — nav entry and the Explore page grid. */
+html:not([data-pmb-off~="igExplore"]) a[href="/explore/"],
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="igExplore"]) a[href="/explore/"] {
+  display: none !important;
+}
+
+/* Reels — nav entry and Reels shelves. */
+html:not([data-pmb-off~="igReels"]) a[href="/reels/"],
+html:not([data-pmb-off~="igReels"]) a[href^="/reels/"] {
+  display: none !important;
+}
+
+/* Stories tray — the scroller of story bubbles at the top of the home feed. */
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="igStories"]) main[role="main"] [role="menu"]:has(canvas),
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="igStories"]) main[role="main"] ul:has(canvas) {
+  display: none !important;
+}
+
+
+/* =========================================================================
+   FACEBOOK   (obfuscated classes — anchored on role / aria-label / href.
+   Messages, notifications, groups, and your profile are left intact.)
+   ========================================================================= */
+
+/* News feed — current Facebook drops role="feed" AND only tags a couple of
+   things role="article"; the real feed posts are the elements carrying
+   aria-posinset (their position in the feed). We hide those directly, which
+   survives container renames and lazy-loaded posts, and keep the older
+   role="article" hook as a fallback. Home route only, so post permalinks,
+   groups, and profiles keep their content. */
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="fbFeed"]) [role="main"] [aria-posinset],
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="fbFeed"]) [role="main"] [role="article"] {
+  display: none !important;
+}
+
+/* Stories tray at the top of the feed. */
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="fbStories"]) [aria-label="Stories"],
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="fbStories"]) div:has(> [aria-label="Stories"]) {
+  display: none !important;
+}
+
+/* Reels — nav shortcut (href is /reel/?s=tab, plus an absolute-URL duplicate
+   in the bookmarks list; *="/reel/" catches both) and any labeled entry. */
+html:not([data-pmb-off~="fbReels"]) [role="navigation"] a[href*="/reel/"],
+html:not([data-pmb-off~="fbReels"]) [role="navigation"] a[aria-label="Reels"] {
+  display: none !important;
+}
+
+/* Watch — not present in the current left nav, but kept (scoped to nav, so
+   harmless) in case Facebook brings the shortcut back. */
+html:not([data-pmb-off~="fbWatch"]) [role="navigation"] a[href*="/watch"],
+html:not([data-pmb-off~="fbWatch"]) [role="navigation"] a[aria-label="Watch"],
+html:not([data-pmb-off~="fbWatch"]) [role="navigation"] a[aria-label="Video"] {
+  display: none !important;
+}
+
+
+/* =========================================================================
+   TIKTOK   (obfuscated classes — anchored on the stable data-e2e hooks TikTok
+   ships for its own testing. The pushy routes — "/", /foryou, /explore, /live
+   — are redirected to /following in content.js; these rules hide the matching
+   nav entries and blank the feed for the instant before that redirect lands.
+   The Following & Friends feeds, profiles, videos, search and DMs are intact.)
+   ========================================================================= */
+
+/* For You — left-nav entry, plus the home feed itself (home route only) as
+   anti-flash insurance ahead of the JS redirect to /following. */
+html:not([data-pmb-off~="tkForYou"]) [data-e2e="nav-foryou"],
+html[data-pmb-ctx~="home"]:not([data-pmb-off~="tkForYou"]) [data-e2e="recommend-list-item-container"] {
+  display: none !important;
+}
+
+/* Explore — left-nav entry (the /explore page is redirected away in JS). */
+html:not([data-pmb-off~="tkExplore"]) [data-e2e="nav-explore"] {
+  display: none !important;
+}
+
+/* LIVE — left-nav entry for the LIVE discovery tab (a creator's own live, at
+   /@user/live, is reached on purpose and left alone). */
+html:not([data-pmb-off~="tkLive"]) [data-e2e="nav-live"] {
+  display: none !important;
+}
+
+/* "Suggested accounts" and the Discover rail in the left sidebar / footer. */
+html:not([data-pmb-off~="tkSuggested"]) [class*="-DivUserContainer"]:has([data-e2e="suggest-accounts"]),
+html:not([data-pmb-off~="tkSuggested"]) [data-e2e="suggest-accounts"],
+html:not([data-pmb-off~="tkSuggested"]) [class*="-DivDiscoverContainer"] {
+  display: none !important;
+}

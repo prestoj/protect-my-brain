@@ -1,0 +1,983 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5A7749772FCB61C800CA96E3 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A7749762FCB61C800CA96E3 /* AppDelegate.swift */; };
+		5A7749792FCB61C800CA96E3 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A7749782FCB61C800CA96E3 /* SceneDelegate.swift */; };
+		5A77497C2FCB61C800CA96E3 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 5A77497A2FCB61C800CA96E3 /* LaunchScreen.storyboard */; };
+		5A77497F2FCB61C800CA96E3 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 5A77497D2FCB61C800CA96E3 /* Main.storyboard */; };
+		5A7749882FCB61C800CA96E3 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A7749872FCB61C800CA96E3 /* AppDelegate.swift */; };
+		5A77498B2FCB61C800CA96E3 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 5A7749892FCB61C800CA96E3 /* Main.storyboard */; };
+		5A7749922FCB61C800CA96E3 /* Protect My Brain Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5A7749912FCB61C800CA96E3 /* Protect My Brain Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5A77499C2FCB61C800CA96E3 /* Protect My Brain Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5A77499B2FCB61C800CA96E3 /* Protect My Brain Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5A7749A12FCB61C800CA96E3 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 5A7749662FCB61C700CA96E3 /* Main.html */; };
+		5A7749A22FCB61C800CA96E3 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 5A7749662FCB61C700CA96E3 /* Main.html */; };
+		5A7749A32FCB61C800CA96E3 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 5A7749682FCB61C700CA96E3 /* Icon.png */; };
+		5A7749A42FCB61C800CA96E3 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 5A7749682FCB61C700CA96E3 /* Icon.png */; };
+		5A7749A52FCB61C800CA96E3 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 5A7749692FCB61C700CA96E3 /* Style.css */; };
+		5A7749A62FCB61C800CA96E3 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 5A7749692FCB61C700CA96E3 /* Style.css */; };
+		5A7749A72FCB61C800CA96E3 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 5A77496A2FCB61C700CA96E3 /* Script.js */; };
+		5A7749A82FCB61C800CA96E3 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 5A77496A2FCB61C700CA96E3 /* Script.js */; };
+		5A7749A92FCB61C800CA96E3 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A77496B2FCB61C700CA96E3 /* ViewController.swift */; };
+		5A7749AA2FCB61C800CA96E3 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A77496B2FCB61C700CA96E3 /* ViewController.swift */; };
+		5A7749AB2FCB61C800CA96E3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A77496C2FCB61C800CA96E3 /* Assets.xcassets */; };
+		5A7749AC2FCB61C800CA96E3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A77496C2FCB61C800CA96E3 /* Assets.xcassets */; };
+		5A7749AD2FCB61C800CA96E3 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A77496E2FCB61C800CA96E3 /* SafariWebExtensionHandler.swift */; };
+		5A7749AE2FCB61C800CA96E3 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A77496E2FCB61C800CA96E3 /* SafariWebExtensionHandler.swift */; };
+		5A7749C32FCB61C800CA96E3 /* content.css in Resources */ = {isa = PBXBuildFile; fileRef = 5A7749C02FCB61C800CA96E3 /* content.css */; };
+		5A7749C42FCB61C800CA96E3 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 5A7749C12FCB61C800CA96E3 /* manifest.json */; };
+		5A7749C52FCB61C800CA96E3 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = 5A7749C22FCB61C800CA96E3 /* content.js */; };
+		5A7749C62FCB61C800CA96E3 /* content.css in Resources */ = {isa = PBXBuildFile; fileRef = 5A7749C02FCB61C800CA96E3 /* content.css */; };
+		5A7749C72FCB61C800CA96E3 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 5A7749C12FCB61C800CA96E3 /* manifest.json */; };
+		5A7749C82FCB61C800CA96E3 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = 5A7749C22FCB61C800CA96E3 /* content.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5A7749932FCB61C800CA96E3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5A7749602FCB61C700CA96E3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5A7749902FCB61C800CA96E3;
+			remoteInfo = "Protect My Brain Extension (iOS)";
+		};
+		5A77499D2FCB61C800CA96E3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5A7749602FCB61C700CA96E3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5A77499A2FCB61C800CA96E3;
+			remoteInfo = "Protect My Brain Extension (macOS)";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5A7749B42FCB61C800CA96E3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5A7749922FCB61C800CA96E3 /* Protect My Brain Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A7749BB2FCB61C800CA96E3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5A77499C2FCB61C800CA96E3 /* Protect My Brain Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		5A7749672FCB61C700CA96E3 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		5A7749682FCB61C700CA96E3 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		5A7749692FCB61C700CA96E3 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		5A77496A2FCB61C700CA96E3 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		5A77496B2FCB61C700CA96E3 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		5A77496C2FCB61C800CA96E3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5A77496E2FCB61C800CA96E3 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		5A7749732FCB61C800CA96E3 /* Protect My Brain.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Protect My Brain.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A7749762FCB61C800CA96E3 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		5A7749782FCB61C800CA96E3 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		5A77497B2FCB61C800CA96E3 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		5A77497E2FCB61C800CA96E3 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		5A7749802FCB61C800CA96E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5A7749852FCB61C800CA96E3 /* Protect My Brain.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Protect My Brain.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A7749872FCB61C800CA96E3 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		5A77498A2FCB61C800CA96E3 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		5A77498C2FCB61C800CA96E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5A7749912FCB61C800CA96E3 /* Protect My Brain Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Protect My Brain Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A7749962FCB61C800CA96E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5A77499B2FCB61C800CA96E3 /* Protect My Brain Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Protect My Brain Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A7749A02FCB61C800CA96E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5A7749C02FCB61C800CA96E3 /* content.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = content.css; path = Resources/content.css; sourceTree = "<group>"; };
+		5A7749C12FCB61C800CA96E3 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = Resources/manifest.json; sourceTree = "<group>"; };
+		5A7749C22FCB61C800CA96E3 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = content.js; path = Resources/content.js; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5A7749702FCB61C800CA96E3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A7749822FCB61C800CA96E3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A77498E2FCB61C800CA96E3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A7749982FCB61C800CA96E3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5A77495F2FCB61C700CA96E3 = {
+			isa = PBXGroup;
+			children = (
+				5A7749642FCB61C700CA96E3 /* Shared (App) */,
+				5A77496D2FCB61C800CA96E3 /* Shared (Extension) */,
+				5A7749752FCB61C800CA96E3 /* iOS (App) */,
+				5A7749862FCB61C800CA96E3 /* macOS (App) */,
+				5A7749952FCB61C800CA96E3 /* iOS (Extension) */,
+				5A77499F2FCB61C800CA96E3 /* macOS (Extension) */,
+				5A7749742FCB61C800CA96E3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5A7749642FCB61C700CA96E3 /* Shared (App) */ = {
+			isa = PBXGroup;
+			children = (
+				5A77496B2FCB61C700CA96E3 /* ViewController.swift */,
+				5A77496C2FCB61C800CA96E3 /* Assets.xcassets */,
+				5A7749652FCB61C700CA96E3 /* Resources */,
+			);
+			path = "Shared (App)";
+			sourceTree = "<group>";
+		};
+		5A7749652FCB61C700CA96E3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				5A7749662FCB61C700CA96E3 /* Main.html */,
+				5A7749682FCB61C700CA96E3 /* Icon.png */,
+				5A7749692FCB61C700CA96E3 /* Style.css */,
+				5A77496A2FCB61C700CA96E3 /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		5A77496D2FCB61C800CA96E3 /* Shared (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				5A7749BF2FCB61C800CA96E3 /* Resources */,
+				5A77496E2FCB61C800CA96E3 /* SafariWebExtensionHandler.swift */,
+			);
+			path = "Shared (Extension)";
+			sourceTree = "<group>";
+		};
+		5A7749742FCB61C800CA96E3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5A7749732FCB61C800CA96E3 /* Protect My Brain.app */,
+				5A7749852FCB61C800CA96E3 /* Protect My Brain.app */,
+				5A7749912FCB61C800CA96E3 /* Protect My Brain Extension.appex */,
+				5A77499B2FCB61C800CA96E3 /* Protect My Brain Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5A7749752FCB61C800CA96E3 /* iOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				5A7749762FCB61C800CA96E3 /* AppDelegate.swift */,
+				5A7749782FCB61C800CA96E3 /* SceneDelegate.swift */,
+				5A77497A2FCB61C800CA96E3 /* LaunchScreen.storyboard */,
+				5A77497D2FCB61C800CA96E3 /* Main.storyboard */,
+				5A7749802FCB61C800CA96E3 /* Info.plist */,
+			);
+			path = "iOS (App)";
+			sourceTree = "<group>";
+		};
+		5A7749862FCB61C800CA96E3 /* macOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				5A7749872FCB61C800CA96E3 /* AppDelegate.swift */,
+				5A7749892FCB61C800CA96E3 /* Main.storyboard */,
+				5A77498C2FCB61C800CA96E3 /* Info.plist */,
+			);
+			path = "macOS (App)";
+			sourceTree = "<group>";
+		};
+		5A7749952FCB61C800CA96E3 /* iOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				5A7749962FCB61C800CA96E3 /* Info.plist */,
+			);
+			path = "iOS (Extension)";
+			sourceTree = "<group>";
+		};
+		5A77499F2FCB61C800CA96E3 /* macOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				5A7749A02FCB61C800CA96E3 /* Info.plist */,
+			);
+			path = "macOS (Extension)";
+			sourceTree = "<group>";
+		};
+		5A7749BF2FCB61C800CA96E3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				5A7749C02FCB61C800CA96E3 /* content.css */,
+				5A7749C12FCB61C800CA96E3 /* manifest.json */,
+				5A7749C22FCB61C800CA96E3 /* content.js */,
+			);
+			name = Resources;
+			path = "Shared (Extension)";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5A7749722FCB61C800CA96E3 /* Protect My Brain (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A7749B52FCB61C800CA96E3 /* Build configuration list for PBXNativeTarget "Protect My Brain (iOS)" */;
+			buildPhases = (
+				5A77496F2FCB61C800CA96E3 /* Sources */,
+				5A7749702FCB61C800CA96E3 /* Frameworks */,
+				5A7749712FCB61C800CA96E3 /* Resources */,
+				5A7749B42FCB61C800CA96E3 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A7749942FCB61C800CA96E3 /* PBXTargetDependency */,
+			);
+			name = "Protect My Brain (iOS)";
+			packageProductDependencies = (
+			);
+			productName = "Protect My Brain (iOS)";
+			productReference = 5A7749732FCB61C800CA96E3 /* Protect My Brain.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5A7749842FCB61C800CA96E3 /* Protect My Brain (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A7749BC2FCB61C800CA96E3 /* Build configuration list for PBXNativeTarget "Protect My Brain (macOS)" */;
+			buildPhases = (
+				5A7749812FCB61C800CA96E3 /* Sources */,
+				5A7749822FCB61C800CA96E3 /* Frameworks */,
+				5A7749832FCB61C800CA96E3 /* Resources */,
+				5A7749BB2FCB61C800CA96E3 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A77499E2FCB61C800CA96E3 /* PBXTargetDependency */,
+			);
+			name = "Protect My Brain (macOS)";
+			packageProductDependencies = (
+			);
+			productName = "Protect My Brain (macOS)";
+			productReference = 5A7749852FCB61C800CA96E3 /* Protect My Brain.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5A7749902FCB61C800CA96E3 /* Protect My Brain Extension (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A7749B12FCB61C800CA96E3 /* Build configuration list for PBXNativeTarget "Protect My Brain Extension (iOS)" */;
+			buildPhases = (
+				5A77498D2FCB61C800CA96E3 /* Sources */,
+				5A77498E2FCB61C800CA96E3 /* Frameworks */,
+				5A77498F2FCB61C800CA96E3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Protect My Brain Extension (iOS)";
+			packageProductDependencies = (
+			);
+			productName = "Protect My Brain Extension (iOS)";
+			productReference = 5A7749912FCB61C800CA96E3 /* Protect My Brain Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		5A77499A2FCB61C800CA96E3 /* Protect My Brain Extension (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A7749B82FCB61C800CA96E3 /* Build configuration list for PBXNativeTarget "Protect My Brain Extension (macOS)" */;
+			buildPhases = (
+				5A7749972FCB61C800CA96E3 /* Sources */,
+				5A7749982FCB61C800CA96E3 /* Frameworks */,
+				5A7749992FCB61C800CA96E3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Protect My Brain Extension (macOS)";
+			packageProductDependencies = (
+			);
+			productName = "Protect My Brain Extension (macOS)";
+			productReference = 5A77499B2FCB61C800CA96E3 /* Protect My Brain Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5A7749602FCB61C700CA96E3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					5A7749722FCB61C800CA96E3 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					5A7749842FCB61C800CA96E3 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					5A7749902FCB61C800CA96E3 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					5A77499A2FCB61C800CA96E3 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+				};
+			};
+			buildConfigurationList = 5A7749632FCB61C700CA96E3 /* Build configuration list for PBXProject "Protect My Brain" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 5A77495F2FCB61C700CA96E3;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5A7749742FCB61C800CA96E3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5A7749722FCB61C800CA96E3 /* Protect My Brain (iOS) */,
+				5A7749842FCB61C800CA96E3 /* Protect My Brain (macOS) */,
+				5A7749902FCB61C800CA96E3 /* Protect My Brain Extension (iOS) */,
+				5A77499A2FCB61C800CA96E3 /* Protect My Brain Extension (macOS) */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5A7749712FCB61C800CA96E3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A7749A32FCB61C800CA96E3 /* Icon.png in Resources */,
+				5A77497C2FCB61C800CA96E3 /* LaunchScreen.storyboard in Resources */,
+				5A7749A12FCB61C800CA96E3 /* Main.html in Resources */,
+				5A7749A72FCB61C800CA96E3 /* Script.js in Resources */,
+				5A7749AB2FCB61C800CA96E3 /* Assets.xcassets in Resources */,
+				5A77497F2FCB61C800CA96E3 /* Main.storyboard in Resources */,
+				5A7749A52FCB61C800CA96E3 /* Style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A7749832FCB61C800CA96E3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A7749A42FCB61C800CA96E3 /* Icon.png in Resources */,
+				5A7749A62FCB61C800CA96E3 /* Style.css in Resources */,
+				5A77498B2FCB61C800CA96E3 /* Main.storyboard in Resources */,
+				5A7749A82FCB61C800CA96E3 /* Script.js in Resources */,
+				5A7749AC2FCB61C800CA96E3 /* Assets.xcassets in Resources */,
+				5A7749A22FCB61C800CA96E3 /* Main.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A77498F2FCB61C800CA96E3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A7749C82FCB61C800CA96E3 /* content.js in Resources */,
+				5A7749C72FCB61C800CA96E3 /* manifest.json in Resources */,
+				5A7749C62FCB61C800CA96E3 /* content.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A7749992FCB61C800CA96E3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A7749C52FCB61C800CA96E3 /* content.js in Resources */,
+				5A7749C42FCB61C800CA96E3 /* manifest.json in Resources */,
+				5A7749C32FCB61C800CA96E3 /* content.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5A77496F2FCB61C800CA96E3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A7749A92FCB61C800CA96E3 /* ViewController.swift in Sources */,
+				5A7749772FCB61C800CA96E3 /* AppDelegate.swift in Sources */,
+				5A7749792FCB61C800CA96E3 /* SceneDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A7749812FCB61C800CA96E3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A7749AA2FCB61C800CA96E3 /* ViewController.swift in Sources */,
+				5A7749882FCB61C800CA96E3 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A77498D2FCB61C800CA96E3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A7749AD2FCB61C800CA96E3 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A7749972FCB61C800CA96E3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A7749AE2FCB61C800CA96E3 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5A7749942FCB61C800CA96E3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5A7749902FCB61C800CA96E3 /* Protect My Brain Extension (iOS) */;
+			targetProxy = 5A7749932FCB61C800CA96E3 /* PBXContainerItemProxy */;
+		};
+		5A77499E2FCB61C800CA96E3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5A77499A2FCB61C800CA96E3 /* Protect My Brain Extension (macOS) */;
+			targetProxy = 5A77499D2FCB61C800CA96E3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		5A7749662FCB61C700CA96E3 /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5A7749672FCB61C700CA96E3 /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		5A77497A2FCB61C800CA96E3 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5A77497B2FCB61C800CA96E3 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		5A77497D2FCB61C800CA96E3 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5A77497E2FCB61C800CA96E3 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		5A7749892FCB61C800CA96E3 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5A77498A2FCB61C800CA96E3 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		5A7749AF2FCB61C800CA96E3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5A7749B02FCB61C800CA96E3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		5A7749B22FCB61C800CA96E3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Protect My Brain Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.prestonjensen.protectmybrain.Extension;
+				PRODUCT_NAME = "Protect My Brain Extension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5A7749B32FCB61C800CA96E3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Protect My Brain Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.prestonjensen.protectmybrain.Extension;
+				PRODUCT_NAME = "Protect My Brain Extension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5A7749B62FCB61C800CA96E3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Protect My Brain";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.prestonjensen.protectmybrain;
+				PRODUCT_NAME = "Protect My Brain";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5A7749B72FCB61C800CA96E3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Protect My Brain";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.prestonjensen.protectmybrain;
+				PRODUCT_NAME = "Protect My Brain";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5A7749B92FCB61C800CA96E3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Protect My Brain Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.prestonjensen.protectmybrain.Extension;
+				PRODUCT_NAME = "Protect My Brain Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5A7749BA2FCB61C800CA96E3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Protect My Brain Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.prestonjensen.protectmybrain.Extension;
+				PRODUCT_NAME = "Protect My Brain Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5A7749BD2FCB61C800CA96E3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Protect My Brain";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.prestonjensen.protectmybrain;
+				PRODUCT_NAME = "Protect My Brain";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5A7749BE2FCB61C800CA96E3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Protect My Brain";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.prestonjensen.protectmybrain;
+				PRODUCT_NAME = "Protect My Brain";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5A7749632FCB61C700CA96E3 /* Build configuration list for PBXProject "Protect My Brain" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A7749AF2FCB61C800CA96E3 /* Debug */,
+				5A7749B02FCB61C800CA96E3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A7749B12FCB61C800CA96E3 /* Build configuration list for PBXNativeTarget "Protect My Brain Extension (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A7749B22FCB61C800CA96E3 /* Debug */,
+				5A7749B32FCB61C800CA96E3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A7749B52FCB61C800CA96E3 /* Build configuration list for PBXNativeTarget "Protect My Brain (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A7749B62FCB61C800CA96E3 /* Debug */,
+				5A7749B72FCB61C800CA96E3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A7749B82FCB61C800CA96E3 /* Build configuration list for PBXNativeTarget "Protect My Brain Extension (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A7749B92FCB61C800CA96E3 /* Debug */,
+				5A7749BA2FCB61C800CA96E3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A7749BC2FCB61C800CA96E3 /* Build configuration list for PBXNativeTarget "Protect My Brain (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A7749BD2FCB61C800CA96E3 /* Debug */,
+				5A7749BE2FCB61C800CA96E3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5A7749602FCB61C700CA96E3 /* Project object */;
+}

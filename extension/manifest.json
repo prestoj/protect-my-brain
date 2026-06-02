@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Protect My Brain",
+  "version": "1.8",
+  "description": "Strips recommendation feeds and algorithmic surfaces from YouTube, X/Twitter, Reddit, Instagram, Facebook, and TikTok. You reach the content you choose — nothing is chosen for you. Runs quietly in the background; there is intentionally no toolbar button.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.twitter.com/*",
+        "*://*.x.com/*",
+        "*://*.reddit.com/*",
+        "*://*.instagram.com/*",
+        "*://*.facebook.com/*",
+        "*://*.tiktok.com/*"
+      ],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
